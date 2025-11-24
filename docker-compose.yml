@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  db:
+    image: db-image
+    container_name: db-local
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: contactsdb
+    ports:
+      - "3306:3306"
+    networks:
+      - contacts-network
+
+  frontend:
+    image: frontend-image
+    container_name: frontend-container
+    environment:
+      DB_HOST: db-local
+      DB_USER: root
+      DB_PASSWORD: rootpass
+      DB_NAME: contactsdb
+    ports:
+      - "3000:3000"
+    depends_on:
+      - db
+    networks:
+      - contacts-network
+
+networks:
+  contacts-network:
+    driver: bridge
